@@ -1,0 +1,124 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-obsidian: #0A0A0A;
+  --color-charcoal: #181818;
+  --color-arch-grey: #777570;
+  --color-taupe: #B3AA9A;
+  --color-ivory: #EDEAE4;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-ibm-arabic), system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #0A0A0A;
+  --bg-elevated: #181818;
+  --text-primary: #EDEAE4;
+  --text-muted: #B3AA9A;
+  --text-subtle: #777570;
+}
+
+html {
+  background-color: #0A0A0A;
+  color: #EDEAE4;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #EDEAE4;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  letter-spacing: 0.01em;
+}
+
+/* Arabic RTL Typography: Connected script must never have stretched letter-spacing */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .font-serif,
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  font-family: var(--font-arabic);
+  letter-spacing: 0 !important;
+}
+
+html[dir="rtl"] .tracking-widest,
+html[dir="rtl"] .tracking-wider,
+html[dir="rtl"] .tracking-wide,
+html[dir="rtl"] [class*="tracking-["] {
+  letter-spacing: 0 !important;
+}
+
+::selection {
+  background-color: #B3AA9A;
+  color: #0A0A0A;
+}
+
+/* Architectural Hairline Utilities */
+.hairline-t {
+  border-top: 1px solid rgba(237, 234, 228, 0.12);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(237, 234, 228, 0.12);
+}
+
+.hairline-y {
+  border-top: 1px solid rgba(237, 234, 228, 0.12);
+  border-bottom: 1px solid rgba(237, 234, 228, 0.12);
+}
+
+.hairline-border {
+  border: 1px solid rgba(237, 234, 228, 0.12);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Refined Architectural Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2B28;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #777570;
+}
+
+/* Focus rings for accessibility */
+:focus-visible {
+  outline: 1px solid #B3AA9A;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

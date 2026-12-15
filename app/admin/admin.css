@@ -1,0 +1,144 @@
+.studioAdmin {
+  font-family: var(--font-ibm-arabic), sans-serif;
+  background: #121311;
+  color: #f5f2e9;
+  min-height: 100dvh;
+  padding: 0 5vw 80px;
+  line-height: 1.7;
+  letter-spacing: normal;
+}
+.studioAdmin .login {
+  max-width: 440px;
+  margin: auto;
+  padding: 16vh 12px 0;
+}
+.studioAdmin small {
+  color: #d1bc94;
+  letter-spacing: 3px;
+}
+.studioAdmin h1 {
+  font-size: 30px;
+  margin: 12px 0;
+}
+.studioAdmin header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #121311;
+  padding: 15px 0;
+  border-bottom: 1px solid #41413b;
+}
+.studioAdmin .actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.studioAdmin button,
+.studioAdmin a {
+  cursor: pointer;
+  border-radius: 7px;
+  padding: 8px 14px;
+  background: #2a2b27;
+}
+.studioAdmin button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.studioAdmin button:hover,
+.studioAdmin button[aria-pressed="true"],
+.studioAdmin .publish {
+  background: #dac6a2;
+  color: #181912;
+}
+.studioAdmin .workspace {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  gap: 4vw;
+  max-width: 1200px;
+  margin: 25px auto;
+}
+.studioAdmin aside {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: sticky;
+  top: 135px;
+  max-height: 75vh;
+  overflow: auto;
+}
+.studioAdmin aside button {
+  text-align: right;
+}
+.studioAdmin label,
+.studioAdmin h3 {
+  display: block;
+  margin: 14px 0;
+  color: #ded3bd;
+}
+.studioAdmin :is(input:not([type="checkbox"]), textarea, select) {
+  display: block;
+  border: 1px solid #50504b;
+  padding: 10px;
+  margin-top: 5px;
+  width: 100%;
+  background: #10110f;
+  color: white;
+  border-radius: 6px;
+}
+.studioAdmin details {
+  padding: 12px 17px;
+  background: #20211e;
+  border: 1px solid #393a35;
+  margin: 10px 0;
+  border-radius: 10px;
+}
+.studioAdmin summary {
+  cursor: pointer;
+  padding: 5px;
+  overflow-wrap: anywhere;
+}
+.studioAdmin details[open] > summary {
+  color: #dcc8a5;
+  margin-bottom: 12px;
+}
+.studioAdmin :is(img, video) {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain;
+  background: #161714;
+  margin: 12px 0;
+}
+.studioAdmin p {
+  color: #c3bcae;
+  margin: 8px 0;
+  font-size: 14px;
+}
+.studioAdmin input::file-selector-button {
+  background: #403f36;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .studioAdmin .workspace {
+    display: block;
+  }
+  .studioAdmin aside {
+    position: static;
+    flex-direction: row;
+    overflow: auto;
+    white-space: nowrap;
+  }
+  .studioAdmin details {
+    padding: 7px;
+  }
+  .studioAdmin header {
+    font-size: 13px;
+  }
+  .studioAdmin {
+    padding-inline: 12px;
+  }
+  .studioAdmin .actions {
+    gap: 5px;
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -19 290 290">
+ <rect x="-64" y="-19" width="290" height="290" rx="48" fill="#111"/><title>Karma Ahmed Design</title>
+ <defs><linearGradient id="a" x1="0" y1="1" x2="0.8" y2="0"><stop stop-color="#888589"/><stop offset=".6" stop-color="#ebe9e8"/></linearGradient></defs>
+ <path fill="#fff" d="M16 51H35V141L138 1H161L65 135L116 214H92L54 153L16 203ZM1 251L54 176L65 193L25 251Z"/>
+ <path fill="url(#a)" d="M74 147L146 47V202H126V106L84 163Z"/>
+</svg>
