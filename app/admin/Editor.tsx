@@ -106,6 +106,7 @@ function validate(d: any) {
     )
       throw Error("اختر ملفًا صالحًا للحقل " + key);
   }
+  if (d.films.some((film: {videoUrl?: string}) => !film.videoUrl)) throw Error("ارفع الفيديو قبل الحفظ");
   check(d, "");
 }
 export default function Editor() {
@@ -225,6 +226,15 @@ export default function Editor() {
       change = (v: any) => edit(path, v);
     if (Array.isArray(x)) {
       const fixed = ["channels", "MENU_ITEMS"].includes(k);
+      if (!x.length && k === 'films' && doc.projects.length) {
+        const project = doc.projects[0];
+        return <button type="button" onClick={() => change([{
+          id: crypto.randomUUID(), number: '01', projectSlug: project.slug,
+          title: project.title, subtitle: project.subtitle, description: project.subtitle,
+          category: 'walkthrough', aspect: 'landscape', duration: '00:00',
+          poster: project.heroImage, videoUrl: '', frames: [],
+        }])}>إضافة فيديو</button>;
+      }
       if (!x.length) return null;
       return (
         <section key={k}>
@@ -266,7 +276,7 @@ export default function Editor() {
                         إضافة نسخة
                       </button>
                       <button
-                        disabled={x.length === 1}
+                        disabled={x.length === 1 && k !== 'films'}
                         onClick={() => {
                           if (confirm("حذف هذا العنصر من المسودة؟"))
                             change(x.filter((_, j) => j !== i));
@@ -332,7 +342,7 @@ export default function Editor() {
         <label key={k}>
           {name}
           {video ? (
-            <video src={x} controls preload="metadata" />
+            x ? <video src={x} controls preload="metadata" /> : null
           ) : (
             <img src={x} alt={name} loading="lazy" />
           )}

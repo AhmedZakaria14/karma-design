@@ -19,7 +19,7 @@ interface EditorialMenuProps {
 
 
 export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
-  const { BRAND_ASSETS, MENU_ITEMS, additionalText } = useStudio();
+  const { BRAND_ASSETS, MENU_ITEMS, additionalText, films } = useStudio();
   const pathname = usePathname();
   const { t, locale, toggleLocale } = useLanguage();
   const [hoveredPreview, setHoveredPreview] = useState(MENU_ITEMS[0].preview);
@@ -96,7 +96,7 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
           {/* Menu Body */}
           <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12 px-6 md:px-12 py-10 lg:py-16 gap-12 items-center overflow-y-auto">
             <nav className="lg:col-span-7 flex flex-col divide-y divide-[#EDEAE4]/10">
-              {MENU_ITEMS.map((item, idx) => {
+              {MENU_ITEMS.filter(item => films.length || item.href !== "/films").map((item, idx) => {
                 const active =
                   item.href === '/'
                     ? pathname === '/'
@@ -121,7 +121,7 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
                     >
                       <div className="flex items-baseline gap-5 sm:gap-8">
                         <span className="font-sans text-xs tabular-nums text-[#777570] transition-colors group-hover:text-[#B3AA9A]">
-                          {item.num}
+                          {String(idx + 1).padStart(2, '0')}
                         </span>
                         <span
                           className={`font-serif text-3xl sm:text-5xl font-light transition-colors ${

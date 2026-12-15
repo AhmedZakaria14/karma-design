@@ -4,7 +4,7 @@ import { FilmsArchiveClient } from '@/components/films/FilmsArchiveClient';
 export const metadata: Metadata = {
   title: 'Architectural Films',
   description:
-    'Two short walkthroughs of living room and bedroom interiors by Karma Ahmed Design.',
+    'Interior walkthroughs by Karma Ahmed Design.',
   alternates: {
     canonical: '/films',
     languages: {
@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   },
 };
 
-export default function FilmsPage() {
+import { redirect } from 'next/navigation';
+import { readStudio } from '@/lib/readStudio';
+
+export default async function FilmsPage() {
+  if (!(await readStudio()).body.films.length) redirect('/projects');
   return <FilmsArchiveClient />;
 }

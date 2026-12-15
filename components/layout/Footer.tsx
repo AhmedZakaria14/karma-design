@@ -72,11 +72,13 @@ export function Footer() {
                   {t.nav.projects}
                 </Link>
               </li>
+              {films.length > 0 && (
               <li>
                 <Link href="/films" className="transition-colors hover:text-[#B3AA9A]">
                   {t.nav.films}
                 </Link>
               </li>
+              )}
               <li>
                 <Link href="/services" className="transition-colors hover:text-[#B3AA9A]">
                   {t.nav.services}

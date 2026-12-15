@@ -15,6 +15,7 @@ export function FeaturedFilmsSection() {
   const { t, pick } = useLanguage();
   const [activeFilm, setActiveFilm] = useState<FilmItem | null>(null);
 
+  if (!films.length) return null;
   const firstFilm = films[0];
   const secondFilm = films[1];
 

@@ -28,7 +28,7 @@ export function Header() {
 
   const navLinks = [
     { href: '/projects', label: t.nav.projects },
-    { href: '/films', label: t.nav.films },
+    ...(films.length ? [{ href: '/films', label: t.nav.films }] : []),
     { href: '/services', label: t.nav.services },
     { href: '/about', label: t.nav.about },
     { href: '/contact', label: t.nav.contact },

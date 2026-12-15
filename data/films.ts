@@ -29,33 +29,4 @@ export const FILM_CATEGORY_LABELS: Record<FilmCategory, LocalizedText> = {
   'behind-the-scenes': { en: 'Site Execution', ar: 'من كواليس التنفيذ' },
 };
 
-export const films: FilmItem[] = [
-  {
-    id: 'living',
-    number: '01',
-    projectSlug: 'living-and-dining',
-    title: { en: 'Living room tour', ar: 'جولة في غرفة المعيشة' },
-    subtitle: { en: 'Seating, mirrors and lighting', ar: 'تفاصيل الجلسة والمرايا والإضاءة' },
-    category: 'walkthrough',
-    aspect: 'landscape',
-    duration: '00:17',
-    poster: '/portfolio/living.jpg',
-    videoUrl: '/portfolio/living.mp4',
-    frames: [],
-    description: { en: 'Seating, mirrors and lighting', ar: 'تفاصيل الجلسة والمرايا والإضاءة' },
-  },
-  {
-    id: 'suite',
-    number: '02',
-    projectSlug: 'private-master-suite',
-    title: { en: 'Bedroom tour', ar: 'جولة في غرفة النوم' },
-    subtitle: { en: 'Wardrobe lighting and bedside details', ar: 'إضاءة الخزائن وتفاصيل جانب السرير' },
-    category: 'walkthrough',
-    aspect: 'landscape',
-    duration: '00:09',
-    poster: '/portfolio/suite.jpg',
-    videoUrl: '/portfolio/suite.mp4',
-    frames: [],
-    description: { en: 'Wardrobe lighting and bedside details', ar: 'إضاءة الخزائن وتفاصيل جانب السرير' },
-  },
-];
+export const films: FilmItem[] = [];

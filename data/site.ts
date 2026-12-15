@@ -205,8 +205,8 @@ export const TRANSFORMATION_STUDIES: TransformationStudy[] = [
     id: 'study-master-suite',
     projectSlug: 'private-master-suite',
     title: {
-      en: 'Private Master Suite — Millwork & Lighting',
-      ar: 'الجناح الرئيسي الخاص — النجارة والإضاءة',
+      en: 'Dressing area — Mirror and lighting',
+      ar: 'ركن الملابس — المرآة والإضاءة',
     },
     subtitle: {
       en: 'From Architectural Elevation Study to Realized Atmosphere',
@@ -220,11 +220,11 @@ export const TRANSFORMATION_STUDIES: TransformationStudy[] = [
       en: 'Completed Execution',
       ar: 'التنفيذ المكتمل',
     },
-    afterImage: '/assets/aistudio/FB_IMG_1796167369429_34fd4ebe.jpg',
+    afterImage: '/portfolio/vanity.jpg',
     mode: 'draft-to-realization',
     note: {
-      en: 'Drag horizontally to examine proportion lines, recessed wall mouldings, and warm under-console grazing light.',
-      ar: 'اسحب أفقياً لاستعراض خطوط النسب والبانوهات الجدارية والإضاءة المخفية أسفل وحدة التلفاز.',
+      en: 'Drag to see the lighting around the mirror.',
+      ar: 'اسحب أفقياً لاستعراض الإضاءة حول المرآة.',
     },
   },
   {

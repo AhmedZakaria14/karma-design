@@ -2,11 +2,11 @@ import type { MetadataRoute } from 'next';
 import { readStudio } from '@/lib/readStudio';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const {projects}=(await readStudio()).body;
+  const {projects,films}=(await readStudio()).body;
   const baseUrl = process.env.APP_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'http://localhost:3000');
   const lastModified = new Date();
 
-  const staticRoutes = ['', '/projects', '/films', '/services', '/about', '/contact'].map(
+  const staticRoutes = ['', '/projects', ...(films.length ? ['/films'] : []), '/services', '/about', '/contact'].map(
     (route) => ({
       url: `${baseUrl}${route}`,
       lastModified,

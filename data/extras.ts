@@ -11,7 +11,7 @@ export const MENU_ITEMS = [
     href: "/projects",
     key: "projects" as const,
     num: "02",
-    preview: "/assets/aistudio/FB_IMG_1796167369429_34fd4ebe.jpg",
+    preview: "/portfolio/garden-facade.jpg",
   },
   {
     href: "/films",
