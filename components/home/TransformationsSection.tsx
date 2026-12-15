@@ -19,17 +19,17 @@ export function TransformationsSection() {
     TRANSFORMATION_STUDIES[0];
 
   return (
-    <section className="bg-[#181818] py-24 lg:py-36 hairline-y">
+    <section className="bg-linen py-24 lg:py-36 hairline-y">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 hairline-b">
           <div>
-            <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
+            <p className="text-xs tracking-[0.26em] uppercase text-umber">
               06 · {t.sections.transformations}
             </p>
-            <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-[#EDEAE4]">
+            <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-ink">
               {t.sections.transformations}
             </h2>
-            <p className="mt-3 max-w-xl text-sm sm:text-base text-[#B3AA9A]">
+            <p className="mt-3 max-w-xl text-sm sm:text-base text-umber">
               {t.sections.transformationsSubtitle}
             </p>
           </div>
@@ -45,8 +45,8 @@ export function TransformationsSection() {
                   onClick={() => setSelectedId(study.id)}
                   className={`min-h-[40px] px-4 py-2 text-xs tracking-[0.15em] uppercase transition-colors whitespace-nowrap shrink-0 border ${
                     isSelected
-                      ? 'border-[#EDEAE4] bg-[#EDEAE4] text-[#0A0A0A]'
-                      : 'border-[#EDEAE4]/20 text-[#B3AA9A] hover:border-[#B3AA9A] hover:text-[#EDEAE4]'
+                      ? 'border-ink bg-ink text-paper'
+                      : 'border-ink/20 text-umber hover:border-umber hover:text-ink'
                   }`}
                 >
                   0{idx + 1} · {pick(study.title).split('—')[0].trim()}
@@ -70,16 +70,16 @@ export function TransformationsSection() {
           </div>
 
           <Reveal className="lg:col-span-4 space-y-5">
-            <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#EDEAE4]">
+            <h3 className="font-serif text-2xl sm:text-3xl font-light text-ink">
               {pick(active.title)}
             </h3>
-            <p className="text-sm text-[#B3AA9A]">{pick(active.subtitle)}</p>
-            <p className="text-sm leading-relaxed text-[#777570]">{pick(active.note)}</p>
+            <p className="text-sm text-umber">{pick(active.subtitle)}</p>
+            <p className="text-sm leading-relaxed text-muted">{pick(active.note)}</p>
 
             <div className="pt-4">
               <Link
                 href={`/projects/${active.projectSlug}`}
-                className="inline-flex min-h-[44px] items-center gap-2 border-b border-[#EDEAE4]/40 pb-1 text-xs tracking-[0.2em] uppercase text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
+                className="inline-flex min-h-[44px] items-center gap-2 border-b border-ink/40 pb-1 text-xs tracking-[0.2em] uppercase text-ink transition-colors hover:border-umber hover:text-umber"
               >
                 <span>{t.hero.viewProject}</span>
                 <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />

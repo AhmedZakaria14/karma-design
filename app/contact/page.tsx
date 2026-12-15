@@ -19,7 +19,7 @@ export default function ContactPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0A0A0A] pt-36 px-6 md:px-12 text-xs tracking-[0.2em] uppercase text-[#777570]">
+        <div className="min-h-screen bg-paper pt-36 px-6 md:px-12 text-xs tracking-[0.2em] uppercase text-muted">
           Karma Ahmed Design
         </div>
       }

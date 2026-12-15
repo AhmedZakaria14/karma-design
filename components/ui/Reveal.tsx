@@ -1,7 +1,8 @@
 'use client';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
 
 interface RevealProps {
   children: React.ReactNode;
@@ -11,7 +12,7 @@ interface RevealProps {
 }
 
 export function Reveal({ children, className = '', delay = 0, y = 24 }: RevealProps) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
@@ -41,7 +42,7 @@ interface ImageMaskRevealProps {
 }
 
 export function ImageMaskReveal({ children, className = '', delay = 0 }: ImageMaskRevealProps) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;

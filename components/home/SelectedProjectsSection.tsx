@@ -15,25 +15,25 @@ export function SelectedProjectsSection() {
   const featured = projects.filter((p) => p.featured).slice(0, 4);
 
   return (
-    <section id="selected-projects" className="bg-[#0A0A0A] py-24 lg:py-36">
+    <section id="selected-projects" className="bg-paper py-24 lg:py-36">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         {/* Section Header */}
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 hairline-b">
           <div>
-            <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
+            <p className="text-xs tracking-[0.26em] uppercase text-umber">
               01 · {t.sections.selectedWorks}
             </p>
-            <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-[#EDEAE4] text-balance">
+            <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-ink text-balance">
               {t.sections.selectedWorks}
             </h2>
-            <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-[#B3AA9A]">
+            <p className="mt-4 max-w-xl text-sm sm:text-base leading-relaxed text-umber">
               {t.sections.selectedWorksSubtitle}
             </p>
           </div>
 
           <Link
             href="/projects"
-            className="inline-flex min-h-[44px] items-center gap-2 text-xs tracking-[0.22em] uppercase text-[#EDEAE4] transition-colors hover:text-[#B3AA9A] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[44px] items-center gap-2 text-xs tracking-[0.22em] uppercase text-ink transition-colors hover:text-umber whitespace-nowrap shrink-0"
           >
             <span>{t.sections.viewAllProjects}</span>
             <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />
@@ -46,7 +46,7 @@ export function SelectedProjectsSection() {
             <article className="lg:col-span-5">
               <Link href={`/projects/${featured[0].slug}`} className="group block">
                 <ImageMaskReveal>
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-[#141414]">
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-sand">
                     <ArchitecturalImage
                       src={featured[0].heroImage}
                       alt={pick(featured[0].title)}
@@ -58,20 +58,20 @@ export function SelectedProjectsSection() {
                 </ImageMaskReveal>
                 <div className="mt-5 flex items-baseline justify-between gap-4">
                   <div className="flex items-baseline gap-4">
-                    <span className="text-xs tabular-nums text-[#777570]">
+                    <span className="text-xs tabular-nums text-muted">
                       {featured[0].number}
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#EDEAE4] transition-colors group-hover:text-[#B3AA9A]">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-ink transition-colors group-hover:text-umber">
                       {pick(featured[0].title)}
                     </h3>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#777570] transition-colors group-hover:text-[#B3AA9A] rtl:-scale-x-100"
+                    className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-umber rtl:-scale-x-100"
                     strokeWidth={1.5}
                   />
                 </div>
-                <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-[#777570]">
-                  <span className="text-[#B3AA9A]">
+                <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-muted">
+                  <span className="text-umber">
                     {pick(STATUS_LABELS[featured[0].status])}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -85,7 +85,7 @@ export function SelectedProjectsSection() {
             <article className="lg:col-span-7 lg:mt-24">
               <Link href={`/projects/${featured[1].slug}`} className="group block">
                 <ImageMaskReveal delay={0.1}>
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#141414]">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-sand">
                     <ArchitecturalImage
                       src={featured[1].heroImage}
                       alt={pick(featured[1].title)}
@@ -97,20 +97,20 @@ export function SelectedProjectsSection() {
                 </ImageMaskReveal>
                 <div className="mt-5 flex items-baseline justify-between gap-4">
                   <div className="flex items-baseline gap-4">
-                    <span className="text-xs tabular-nums text-[#777570]">
+                    <span className="text-xs tabular-nums text-muted">
                       {featured[1].number}
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#EDEAE4] transition-colors group-hover:text-[#B3AA9A]">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-ink transition-colors group-hover:text-umber">
                       {pick(featured[1].title)}
                     </h3>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#777570] transition-colors group-hover:text-[#B3AA9A] rtl:-scale-x-100"
+                    className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-umber rtl:-scale-x-100"
                     strokeWidth={1.5}
                   />
                 </div>
-                <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-[#777570]">
-                  <span className="text-[#B3AA9A]">
+                <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-muted">
+                  <span className="text-umber">
                     {pick(STATUS_LABELS[featured[1].status])}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -127,7 +127,7 @@ export function SelectedProjectsSection() {
             <article className="lg:col-span-7">
               <Link href={`/projects/${featured[2].slug}`} className="group block">
                 <ImageMaskReveal>
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-[#141414]">
+                  <div className="aspect-[16/10] w-full overflow-hidden bg-sand">
                     <ArchitecturalImage
                       src={featured[2].heroImage}
                       alt={pick(featured[2].title)}
@@ -139,20 +139,20 @@ export function SelectedProjectsSection() {
                 </ImageMaskReveal>
                 <div className="mt-5 flex items-baseline justify-between gap-4">
                   <div className="flex items-baseline gap-4">
-                    <span className="text-xs tabular-nums text-[#777570]">
+                    <span className="text-xs tabular-nums text-muted">
                       {featured[2].number}
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#EDEAE4] transition-colors group-hover:text-[#B3AA9A]">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-ink transition-colors group-hover:text-umber">
                       {pick(featured[2].title)}
                     </h3>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#777570] transition-colors group-hover:text-[#B3AA9A] rtl:-scale-x-100"
+                    className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-umber rtl:-scale-x-100"
                     strokeWidth={1.5}
                   />
                 </div>
-                <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-[#777570]">
-                  <span className="text-[#B3AA9A]">
+                <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-muted">
+                  <span className="text-umber">
                     {pick(STATUS_LABELS[featured[2].status])}
                   </span>
                   <span aria-hidden="true">·</span>
@@ -166,7 +166,7 @@ export function SelectedProjectsSection() {
             <article className="lg:col-span-5 lg:mt-20">
               <Link href={`/projects/${featured[3].slug}`} className="group block">
                 <ImageMaskReveal delay={0.1}>
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-[#141414]">
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-sand">
                     <ArchitecturalImage
                       src={featured[3].heroImage}
                       alt={pick(featured[3].title)}
@@ -178,20 +178,20 @@ export function SelectedProjectsSection() {
                 </ImageMaskReveal>
                 <div className="mt-5 flex items-baseline justify-between gap-4">
                   <div className="flex items-baseline gap-4">
-                    <span className="text-xs tabular-nums text-[#777570]">
+                    <span className="text-xs tabular-nums text-muted">
                       {featured[3].number}
                     </span>
-                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-[#EDEAE4] transition-colors group-hover:text-[#B3AA9A]">
+                    <h3 className="font-serif text-2xl sm:text-3xl font-light text-ink transition-colors group-hover:text-umber">
                       {pick(featured[3].title)}
                     </h3>
                   </div>
                   <ArrowUpRight
-                    className="h-4 w-4 shrink-0 text-[#777570] transition-colors group-hover:text-[#B3AA9A] rtl:-scale-x-100"
+                    className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-umber rtl:-scale-x-100"
                     strokeWidth={1.5}
                   />
                 </div>
-                <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-[#777570]">
-                  <span className="text-[#B3AA9A]">
+                <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-muted">
+                  <span className="text-umber">
                     {pick(STATUS_LABELS[featured[3].status])}
                   </span>
                   <span aria-hidden="true">·</span>

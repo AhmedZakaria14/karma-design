@@ -36,18 +36,18 @@ export function ProjectsArchiveClient() {
   const statuses: ProjectStatus[] = ['completed', 'collection', 'visualization'];
 
   return (
-    <div className="bg-[#0A0A0A] pt-32 pb-28 lg:pt-40 lg:pb-36">
+    <div className="bg-paper pt-32 pb-28 lg:pt-40 lg:pb-36">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         {/* Editorial Header */}
         <Reveal className="pb-12 hairline-b">
-          <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
+          <p className="text-xs tracking-[0.26em] uppercase text-umber">
             {t.brand.full}
           </p>
           <div className="mt-4 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <h1 className="font-serif text-4xl sm:text-6xl font-light text-[#EDEAE4] text-balance">
+            <h1 className="font-serif text-4xl sm:text-6xl font-light text-ink text-balance">
               {t.portfolio.title}
             </h1>
-            <p className="max-w-lg text-sm sm:text-base leading-relaxed text-[#B3AA9A]">
+            <p className="max-w-lg text-sm sm:text-base leading-relaxed text-umber">
               {t.portfolio.lead}
             </p>
           </div>
@@ -63,8 +63,8 @@ export function ProjectsArchiveClient() {
               onClick={() => setSelectedCategory('all')}
               className={`min-h-[40px] px-4 py-2 text-xs tracking-[0.16em] uppercase transition-colors border whitespace-nowrap shrink-0 ${
                 selectedCategory === 'all'
-                  ? 'border-[#EDEAE4] bg-[#EDEAE4] text-[#0A0A0A]'
-                  : 'border-[#EDEAE4]/15 text-[#B3AA9A] hover:border-[#B3AA9A] hover:text-[#EDEAE4]'
+                  ? 'border-ink bg-ink text-paper'
+                  : 'border-ink/15 text-umber hover:border-umber hover:text-ink'
               }`}
             >
               {t.portfolio.allCategories}
@@ -79,8 +79,8 @@ export function ProjectsArchiveClient() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`min-h-[40px] px-4 py-2 text-xs tracking-[0.16em] uppercase transition-colors border whitespace-nowrap shrink-0 ${
                   selectedCategory === cat
-                    ? 'border-[#EDEAE4] bg-[#EDEAE4] text-[#0A0A0A]'
-                    : 'border-[#EDEAE4]/15 text-[#B3AA9A] hover:border-[#B3AA9A] hover:text-[#EDEAE4]'
+                    ? 'border-ink bg-ink text-paper'
+                    : 'border-ink/15 text-umber hover:border-umber hover:text-ink'
                 }`}
               >
                 {pick(CATEGORY_LABELS[cat])}
@@ -95,8 +95,8 @@ export function ProjectsArchiveClient() {
               onClick={() => setSelectedStatus('all')}
               className={`min-h-[36px] transition-colors whitespace-nowrap shrink-0 ${
                 selectedStatus === 'all'
-                  ? 'text-[#EDEAE4] underline underline-offset-8 decoration-[#B3AA9A]'
-                  : 'text-[#777570] hover:text-[#EDEAE4]'
+                  ? 'text-ink underline underline-offset-8 decoration-umber'
+                  : 'text-muted hover:text-ink'
               }`}
             >
               {t.portfolio.allStatuses}
@@ -108,8 +108,8 @@ export function ProjectsArchiveClient() {
                 onClick={() => setSelectedStatus(st)}
                 className={`min-h-[36px] transition-colors whitespace-nowrap shrink-0 ${
                   selectedStatus === st
-                    ? 'text-[#EDEAE4] underline underline-offset-8 decoration-[#B3AA9A]'
-                    : 'text-[#777570] hover:text-[#EDEAE4]'
+                    ? 'text-ink underline underline-offset-8 decoration-umber'
+                    : 'text-muted hover:text-ink'
                 }`}
               >
                 {pick(STATUS_LABELS[st])}
@@ -119,9 +119,9 @@ export function ProjectsArchiveClient() {
         </div>
 
         {/* Quiet Provenance Bar */}
-        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#777570]">
+        <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-muted">
           <span>{t.portfolio.provenanceNote}</span>
-          <span className="tabular-nums text-[#B3AA9A]">
+          <span className="tabular-nums text-umber">
             {String(filtered.length).padStart(2, '0')} {t.portfolio.projectsCount}
           </span>
         </div>
@@ -129,7 +129,7 @@ export function ProjectsArchiveClient() {
         {/* Asymmetric Editorial Gallery */}
         {filtered.length === 0 ? (
           <div className="my-20 py-16 text-center hairline-y">
-            <p className="font-serif text-2xl font-light text-[#EDEAE4]">
+            <p className="font-serif text-2xl font-light text-ink">
               {t.portfolio.noResults}
             </p>
             <button
@@ -138,7 +138,7 @@ export function ProjectsArchiveClient() {
                 setSelectedCategory('all');
                 setSelectedStatus('all');
               }}
-              className="mt-6 inline-flex min-h-[44px] items-center border border-[#EDEAE4]/30 px-6 py-2.5 text-xs tracking-[0.2em] uppercase text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
+              className="mt-6 inline-flex min-h-[44px] items-center border border-ink/30 px-6 py-2.5 text-xs tracking-[0.2em] uppercase text-ink transition-colors hover:border-umber hover:text-umber"
             >
               {t.portfolio.resetFilters}
             </button>
@@ -167,7 +167,7 @@ export function ProjectsArchiveClient() {
                     className={colSpan}
                   >
                     <Link href={`/projects/${project.slug}`} className="group block">
-                      <div className={`${aspect} w-full overflow-hidden bg-[#141414]`}>
+                      <div className={`${aspect} w-full overflow-hidden bg-sand`}>
                         <ArchitecturalImage
                           src={project.heroImage}
                           alt={pick(project.title)}
@@ -183,21 +183,21 @@ export function ProjectsArchiveClient() {
 
                       <div className="mt-5 flex items-baseline justify-between gap-4">
                         <div className="flex items-baseline gap-4">
-                          <span className="text-xs tabular-nums text-[#777570]">
+                          <span className="text-xs tabular-nums text-muted">
                             {project.number}
                           </span>
-                          <h2 className="font-serif text-2xl sm:text-3xl font-light text-[#EDEAE4] transition-colors group-hover:text-[#B3AA9A]">
+                          <h2 className="font-serif text-2xl sm:text-3xl font-light text-ink transition-colors group-hover:text-umber">
                             {pick(project.title)}
                           </h2>
                         </div>
                         <ArrowUpRight
-                          className="h-4 w-4 shrink-0 text-[#777570] transition-colors group-hover:text-[#B3AA9A] rtl:-scale-x-100"
+                          className="h-4 w-4 shrink-0 text-muted transition-colors group-hover:text-umber rtl:-scale-x-100"
                           strokeWidth={1.5}
                         />
                       </div>
 
-                      <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-[#777570]">
-                        <span className="text-[#B3AA9A]">
+                      <div className="mt-2 ps-8 flex flex-wrap items-center gap-2 text-xs text-muted">
+                        <span className="text-umber">
                           {pick(STATUS_LABELS[project.status])}
                         </span>
                         <span aria-hidden="true">·</span>

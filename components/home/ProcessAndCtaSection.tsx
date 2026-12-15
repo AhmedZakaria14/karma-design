@@ -16,42 +16,42 @@ export function ProcessAndCtaSection() {
   return (
     <>
       {/* Design Process Section */}
-      <section className="bg-[#0A0A0A] py-24 lg:py-36">
+      <section className="bg-paper py-24 lg:py-36">
         <div className="mx-auto max-w-[1440px] px-6 md:px-12">
           <Reveal className="max-w-2xl pb-12">
-            <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
+            <p className="text-xs tracking-[0.26em] uppercase text-umber">
               07 · {t.sections.process}
             </p>
-            <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-[#EDEAE4]">
+            <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-ink">
               {t.sections.process}
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-[#B3AA9A]">
+            <p className="mt-4 text-sm sm:text-base text-umber">
               {t.sections.processSubtitle}
             </p>
           </Reveal>
 
-          <div className="divide-y divide-[#EDEAE4]/12 border-y border-[#EDEAE4]/12">
+          <div className="divide-y divide-ink/12 border-y border-ink/12">
             {DESIGN_PROCESS.map((step, idx) => (
               <Reveal
                 key={step.number}
                 delay={idx * 0.06}
                 className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 py-8 items-baseline"
               >
-                <div className="md:col-span-1 text-xs tabular-nums text-[#777570]">
+                <div className="md:col-span-1 text-xs tabular-nums text-muted">
                   {step.number}
                 </div>
                 <div className="md:col-span-4">
-                  <h3 className="font-serif text-2xl font-light text-[#EDEAE4]">
+                  <h3 className="font-serif text-2xl font-light text-ink">
                     {pick(step.title)}
                   </h3>
                 </div>
                 <div className="md:col-span-5">
-                  <p className="text-sm leading-relaxed text-[#B3AA9A]">
+                  <p className="text-sm leading-relaxed text-umber">
                     {pick(step.summary)}
                   </p>
                 </div>
                 <div className="md:col-span-2 md:text-end">
-                  <span className="text-xs text-[#777570]">
+                  <span className="text-xs text-muted">
                     {pick(step.deliverable)}
                   </span>
                 </div>
@@ -62,7 +62,7 @@ export function ProcessAndCtaSection() {
       </section>
 
       {/* Atmospheric Start Your Project Closing Invitation */}
-      <section className="relative overflow-hidden bg-[#121212] py-28 lg:py-40 hairline-t">
+      <section className="on-photo relative overflow-hidden bg-linen py-28 lg:py-40 hairline-t">
         <div className="absolute inset-0 opacity-28">
           <Image
             src={ctaImage}
@@ -72,25 +72,25 @@ export function ProcessAndCtaSection() {
             referrerPolicy="no-referrer"
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/75 to-[#0A0A0A]/85" />
+          <div className="absolute inset-0 bg-gradient-to-t from-paper via-paper/75 to-paper/85" />
         </div>
 
         <div className="relative z-10 mx-auto max-w-[1440px] px-6 md:px-12">
           <Reveal className="max-w-3xl">
-            <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
+            <p className="text-xs tracking-[0.26em] uppercase text-umber">
               08 · {t.sections.startProject}
             </p>
-            <h2 className="mt-5 font-serif text-4xl sm:text-6xl font-light leading-[1.1] text-[#EDEAE4] text-balance">
+            <h2 className="mt-5 font-serif text-4xl sm:text-6xl font-light leading-[1.1] text-ink text-balance">
               {t.sections.startProjectHeadline}
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-[#B3AA9A]">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-umber">
               {t.sections.startProjectBody}
             </p>
 
             <div className="mt-10">
               <Link
                 href="/contact"
-                className="inline-flex min-h-[50px] items-center justify-center gap-3 bg-[#EDEAE4] px-8 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-[#0A0A0A] transition-colors duration-200 hover:bg-[#B3AA9A] whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[50px] items-center justify-center gap-3 bg-ink px-8 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-paper transition-colors duration-200 hover:bg-umber whitespace-nowrap shrink-0"
               >
                 <span>{t.sections.startProjectCta}</span>
                 <ArrowUpRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} />

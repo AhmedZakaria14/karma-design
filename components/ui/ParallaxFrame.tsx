@@ -1,7 +1,8 @@
 'use client';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 import React, { useRef } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { motion, useScroll, useTransform } from 'motion/react';
 
 interface ParallaxFrameProps {
   children: React.ReactNode;
@@ -15,7 +16,7 @@ export function ParallaxFrame({
   intensity = 28,
 }: ParallaxFrameProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ['start end', 'end start'],

@@ -1,7 +1,8 @@
+import { IntroCurtain } from '@/components/layout/IntroCurtain';
 import {Studio} from '@/components/Studio';
 import {readStudio} from '@/lib/readStudio';
 import type { Metadata } from 'next';
-import { Cormorant_Garamond, Manrope, IBM_Plex_Sans_Arabic } from 'next/font/google';
+import { Allura, Cormorant_Garamond, Manrope, IBM_Plex_Sans_Arabic } from 'next/font/google';
 import './globals.css';
 import { LanguageProvider } from '@/components/providers/LanguageProvider';
 import { Header } from '@/components/layout/Header';
@@ -10,6 +11,8 @@ import { CustomCursor } from '@/components/layout/CustomCursor';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
 import { SocialConciergeDock } from '@/components/layout/SocialConciergeDock';
+
+const signature = Allura({ weight: '400', subsets: ['latin'], variable: '--font-signature', display: 'swap' });
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],
@@ -116,11 +119,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html
       lang="en"
       dir="ltr"
-      className={`${cormorant.variable} ${manrope.variable} ${ibmArabic.variable}`}
+      className={`${cormorant.variable} ${manrope.variable} ${ibmArabic.variable} ${signature.variable}`}
       suppressHydrationWarning
     >
       <body
-        className="bg-[#0A0A0A] text-[#EDEAE4] antialiased selection:bg-[#B3AA9A] selection:text-[#0A0A0A]"
+        className="bg-paper text-ink antialiased selection:bg-umber selection:text-paper"
         suppressHydrationWarning
       >
         <script
@@ -129,6 +132,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         />
         <Studio content={(await readStudio()).body} admin={children}>
         <LanguageProvider>
+          <IntroCurtain />
           <ScrollProgress />
           <CustomCursor />
           <Header />

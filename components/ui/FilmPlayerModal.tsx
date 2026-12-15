@@ -1,10 +1,11 @@
 'use client';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useStudio } from '@/components/Studio';
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, X } from 'lucide-react';
 import type { FilmItem } from '@/data/films';
 import { FILM_CATEGORY_LABELS } from '@/data/films';
@@ -18,7 +19,7 @@ interface FilmPlayerModalProps {
 export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
   const { projects, films, FILM_CATEGORY_LABELS } = useStudio();
   const { t, pick } = useLanguage();
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const [playback, setPlayback] = useState<{
     filmId: string | null;
     index: number;
@@ -114,7 +115,7 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed inset-0 z-[95] flex flex-col bg-[#0A0A0A]/97 backdrop-blur-md text-[#EDEAE4]"
+          className="fixed inset-0 z-[95] flex flex-col bg-[#372722]/97 backdrop-blur-md text-[#fff9f2]"
           role="dialog"
           aria-modal="true"
           aria-label={pick(film.title)}
@@ -122,9 +123,9 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
           {/* Cinema Header */}
           <div className="flex h-16 shrink-0 items-center justify-between gap-3 px-4 sm:px-6 md:px-10 hairline-b">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-              <span className="text-xs tabular-nums text-[#777570] shrink-0">{film.number}</span>
-              <span className="text-xs text-[#777570] shrink-0" aria-hidden="true">·</span>
-              <span className="truncate text-xs sm:text-sm text-[#EDEAE4]">
+              <span className="text-xs tabular-nums text-[#e8dbcc] shrink-0">{film.number}</span>
+              <span className="text-xs text-[#e8dbcc] shrink-0" aria-hidden="true">·</span>
+              <span className="truncate text-xs sm:text-sm text-[#fff9f2]">
                 {pick(film.title)}
               </span>
             </div>
@@ -133,7 +134,7 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
               <Link
                 href={`/projects/${film.projectSlug}`}
                 onClick={onClose}
-                className="hidden sm:inline-flex items-center gap-1.5 text-xs tracking-[0.16em] uppercase text-[#B3AA9A] transition-colors hover:text-[#EDEAE4]"
+                className="hidden sm:inline-flex items-center gap-1.5 text-xs tracking-[0.16em] uppercase text-[#f5dfc9] transition-colors hover:text-[#fff9f2]"
               >
                 <span>{t.films.relatedProject}</span>
                 <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} />
@@ -141,7 +142,7 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 border border-[#EDEAE4]/30 bg-[#181818] px-3 text-xs tracking-[0.16em] uppercase text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 border border-[#fff9f2]/30 bg-[#493832] px-3 text-xs tracking-[0.16em] uppercase text-[#fff9f2] transition-colors hover:border-[#f5dfc9] hover:text-[#f5dfc9]"
                 aria-label={t.films.closePlayer}
               >
                 <span className="hidden sm:inline">{t.films.closePlayer}</span>
@@ -171,7 +172,7 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
               </div>
             ) : (
               <div
-                className={`relative overflow-hidden bg-[#141414] hairline-border ${
+                className={`relative overflow-hidden bg-[#574641] hairline-border ${
                   film.aspect === 'portrait'
                     ? 'w-full max-w-[430px] aspect-[4/5] sm:aspect-[3/4] max-h-[72vh]'
                     : 'w-full max-w-[1160px] aspect-[16/9] max-h-[72vh]'
@@ -194,21 +195,21 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
                       referrerPolicy="no-referrer"
                       className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-transparent to-[#0A0A0A]/25" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#372722]/80 via-transparent to-[#372722]/25" />
                   </motion.div>
                 </AnimatePresence>
 
                 {/* Minimal On-Frame Caption */}
                 <div className="absolute bottom-5 inset-x-6 flex items-end justify-between gap-4">
                   <div>
-                    <p className="text-[11px] tracking-[0.2em] uppercase text-[#B3AA9A]">
+                    <p className="text-[11px] tracking-[0.2em] uppercase text-[#f5dfc9]">
                       {pick(FILM_CATEGORY_LABELS[film.category])} · {t.films.storyboardBadge}
                     </p>
-                    <p className="mt-1 text-sm sm:text-base text-[#EDEAE4]">
+                    <p className="mt-1 text-sm sm:text-base text-[#fff9f2]">
                       {pick(film.frames[frameIndex].caption)}
                     </p>
                   </div>
-                  <span className="text-xs tabular-nums text-[#EDEAE4]/80">
+                  <span className="text-xs tabular-nums text-[#fff9f2]/80">
                     {String(frameIndex + 1).padStart(2, '0')} /{' '}
                     {String(film.frames.length).padStart(2, '0')}
                   </span>
@@ -225,7 +226,7 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
                   <button
                     type="button"
                     onClick={togglePlaying}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#EDEAE4]/20 text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#fff9f2]/20 text-[#fff9f2] transition-colors hover:border-[#f5dfc9] hover:text-[#f5dfc9]"
                     aria-label={playing ? t.films.pause : t.films.play}
                   >
                     {playing ? (
@@ -239,7 +240,7 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
                     onClick={() =>
                       setFrameIndex((i) => (i - 1 + film.frames.length) % film.frames.length)
                     }
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#EDEAE4]/20 text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#fff9f2]/20 text-[#fff9f2] transition-colors hover:border-[#f5dfc9] hover:text-[#f5dfc9]"
                     aria-label={t.films.prevFrame}
                   >
                     <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
@@ -247,7 +248,7 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
                   <button
                     type="button"
                     onClick={() => setFrameIndex((i) => (i + 1) % film.frames.length)}
-                    className="inline-flex h-10 w-10 items-center justify-center border border-[#EDEAE4]/20 text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-[#fff9f2]/20 text-[#fff9f2] transition-colors hover:border-[#f5dfc9] hover:text-[#f5dfc9]"
                     aria-label={t.films.nextFrame}
                   >
                     <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
@@ -267,17 +268,17 @@ export function FilmPlayerModal({ film, onClose }: FilmPlayerModalProps) {
                       <span
                         className={`block h-0.5 w-full transition-colors ${
                           idx === frameIndex
-                            ? 'bg-[#EDEAE4]'
+                            ? 'bg-[#fff9f2]'
                             : idx < frameIndex
-                              ? 'bg-[#B3AA9A]/60'
-                              : 'bg-[#EDEAE4]/20 group-hover:bg-[#EDEAE4]/45'
+                              ? 'bg-[#f5dfc9]/60'
+                              : 'bg-[#fff9f2]/20 group-hover:bg-[#fff9f2]/45'
                         }`}
                       />
                     </button>
                   ))}
                 </div>
 
-                <span className="text-xs tabular-nums text-[#777570]">{film.duration}</span>
+                <span className="text-xs tabular-nums text-[#e8dbcc]">{film.duration}</span>
               </div>
             </div>
           )}

@@ -58,13 +58,13 @@ export function SocialLinksRow({
               rel="noopener noreferrer"
               onClick={onNavigate}
               aria-label={pick(channel.shortAction)}
-              className="group inline-flex min-h-[42px] items-center gap-2.5 border border-[#EDEAE4]/15 bg-[#121212] px-3.5 py-2 text-xs text-[#EDEAE4]/85 transition-colors hover:border-[#B3AA9A] hover:text-[#EDEAE4]"
+              className="group inline-flex min-h-[42px] items-center gap-2.5 border border-ink/15 bg-linen px-3.5 py-2 text-xs text-ink/85 transition-colors hover:border-umber hover:text-ink"
             >
-              <Icon className="h-4 w-4 text-[#B3AA9A] shrink-0" strokeWidth={1.5} />
+              <Icon className="h-4 w-4 text-umber shrink-0" strokeWidth={1.5} />
               <span>{pick(channel.label)}</span>
               {variant === 'detailed' && (
                 <ArrowUpRight
-                  className="h-3.5 w-3.5 text-[#777570] transition-colors group-hover:text-[#B3AA9A] rtl:-scale-x-100"
+                  className="h-3.5 w-3.5 text-muted transition-colors group-hover:text-umber rtl:-scale-x-100"
                   strokeWidth={1.5}
                 />
               )}
@@ -79,13 +79,13 @@ export function SocialLinksRow({
             href={`/contact?channel=${channel.id}#direct-channels`}
             onClick={onNavigate}
             aria-label={pick(channel.shortAction)}
-            className="group inline-flex min-h-[42px] items-center gap-2.5 border border-[#EDEAE4]/15 bg-[#121212] px-3.5 py-2 text-xs text-[#EDEAE4]/85 transition-colors hover:border-[#B3AA9A] hover:text-[#EDEAE4]"
+            className="group inline-flex min-h-[42px] items-center gap-2.5 border border-ink/15 bg-linen px-3.5 py-2 text-xs text-ink/85 transition-colors hover:border-umber hover:text-ink"
           >
-            <Icon className="h-4 w-4 text-[#B3AA9A] shrink-0" strokeWidth={1.5} />
+            <Icon className="h-4 w-4 text-umber shrink-0" strokeWidth={1.5} />
             <span>{pick(channel.label)}</span>
             {variant === 'detailed' && (
               <ArrowUpRight
-                className="h-3.5 w-3.5 text-[#777570] transition-colors group-hover:text-[#B3AA9A] rtl:-scale-x-100"
+                className="h-3.5 w-3.5 text-muted transition-colors group-hover:text-umber rtl:-scale-x-100"
                 strokeWidth={1.5}
               />
             )}

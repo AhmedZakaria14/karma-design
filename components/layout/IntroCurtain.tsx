@@ -1,22 +1,23 @@
 'use client';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { useStudio } from '@/components/Studio';
 
 import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { BRAND_ASSETS } from '@/data/site';
 import { useLanguage } from '@/components/providers/LanguageProvider';
 
-const INTRO_SESSION_KEY = 'kad_intro_shown_v1';
+const INTRO_SESSION_KEY = 'kad_intro_shown_v2';
 
 export function IntroCurtain() {
   const { BRAND_ASSETS } = useStudio();
   const { t } = useLanguage();
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (prefersReduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let frameId = 0;
     let timerId = 0;
     try {
@@ -30,7 +31,7 @@ export function IntroCurtain() {
 
       timerId = window.setTimeout(() => {
         setVisible(false);
-      }, 2150);
+      }, 1750);
     } catch {
       return;
     }
@@ -55,7 +56,7 @@ export function IntroCurtain() {
             clipPath: 'inset(0% 0% 100% 0%)',
             transition: { duration: 0.78, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0A0A0A] px-6 select-none"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-paper px-6 select-none"
           aria-label="Karma Ahmed Design Opening Sequence"
         >
           {/* Subtle architectural drafting frame inspired by original KA logo geometry */}
@@ -67,16 +68,16 @@ export function IntroCurtain() {
               aria-hidden="true"
             >
               <motion.path
-                d="M 48 188 L 48 34 L 182 88 L 182 188 Z"
-                stroke="#B3AA9A"
+                d="M 61 188 V 103 A 79 79 0 0 1 219 103 V 188"
+                stroke="#B69A72"
                 strokeWidth="0.75"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 0.75 }}
                 transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
               />
               <motion.path
-                d="M 76 188 L 76 58 L 218 22 L 218 188"
-                stroke="#777570"
+                d="M 68 188 V 103 A 72 72 0 0 1 212 103 V 188"
+                stroke="#B69A72"
                 strokeWidth="0.75"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 0.6 }}
@@ -87,7 +88,7 @@ export function IntroCurtain() {
                 y1="188"
                 x2="252"
                 y2="188"
-                stroke="#EDEAE4"
+                stroke="#B69A72"
                 strokeWidth="0.6"
                 initial={{ pathLength: 0, opacity: 0 }}
                 animate={{ pathLength: 1, opacity: 0.45 }}
@@ -104,12 +105,13 @@ export function IntroCurtain() {
             >
               <Image
                 src={BRAND_ASSETS.logo}
+                style={{ filter: "brightness(0) saturate(100%) invert(61%) sepia(24%) saturate(622%) hue-rotate(355deg) brightness(94%)" }}
                 alt="KA — Karma Ahmed Architectural Monogram"
                 fill
                 priority
                 referrerPolicy="no-referrer"
                 sizes="320px"
-                className="object-contain mix-blend-lighten"
+                className="object-contain"
               />
             </motion.div>
 
@@ -120,11 +122,11 @@ export function IntroCurtain() {
               transition={{ duration: 0.65, delay: 0.95, ease: [0.16, 1, 0.3, 1] }}
               className="mt-4 flex flex-col items-center text-center"
             >
-              <span className="font-sans text-sm sm:text-base font-light tracking-[0.38em] text-[#EDEAE4] uppercase">
+              <span className="font-sans text-sm sm:text-base font-light tracking-[0.38em] text-ink uppercase">
                 KARMA AHMED
               </span>
-              <span className="mt-2 h-px w-24 bg-[#B3AA9A]/45" aria-hidden="true" />
-              <span className="mt-2 font-sans text-[11px] font-light tracking-[0.65em] text-[#B3AA9A] uppercase">
+              <span className="mt-2 h-px w-24 bg-umber/45" aria-hidden="true" />
+              <span className="mt-2 font-sans text-[11px] font-light tracking-[0.65em] text-umber uppercase">
                 DESIGN
               </span>
             </motion.div>
@@ -133,7 +135,7 @@ export function IntroCurtain() {
           <button
             type="button"
             onClick={handleSkip}
-            className="absolute bottom-8 end-8 min-h-[40px] px-3 text-xs tracking-[0.22em] uppercase text-[#777570] transition-colors hover:text-[#EDEAE4]"
+            className="absolute bottom-8 end-8 min-h-[40px] px-3 text-xs tracking-[0.22em] uppercase text-muted transition-colors hover:text-ink"
           >
             {t.nav.skipIntro}
           </button>

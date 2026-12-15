@@ -46,7 +46,7 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[80] flex flex-col bg-[#0A0A0A] text-[#EDEAE4]"
+          className="fixed inset-0 z-[80] flex flex-col bg-paper text-ink"
           role="dialog"
           aria-modal="true"
           aria-label="Site Navigation"
@@ -68,7 +68,7 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
                   className="object-contain"
                 />
               </div>
-              <span className="truncate text-[11px] sm:text-xs font-medium tracking-[0.14em] sm:tracking-[0.26em] uppercase text-[#EDEAE4]">
+              <span className="truncate text-[11px] sm:text-xs font-medium tracking-[0.14em] sm:tracking-[0.26em] uppercase text-ink">
                 {t.brand.full}
               </span>
             </Link>
@@ -77,14 +77,14 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
               <button
                 type="button"
                 onClick={toggleLocale}
-                className="min-h-[44px] px-2.5 text-xs tracking-[0.16em] uppercase text-[#B3AA9A] transition-colors hover:text-[#EDEAE4] whitespace-nowrap shrink-0"
+                className="min-h-[44px] px-2.5 text-xs tracking-[0.16em] uppercase text-umber transition-colors hover:text-ink whitespace-nowrap shrink-0"
               >
                 {locale === 'en' ? 'العربية' : 'English'}
               </button>
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 border border-[#EDEAE4]/30 bg-[#181818] px-3 text-xs tracking-[0.16em] uppercase text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A] whitespace-nowrap shrink-0"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 border border-ink/30 bg-linen px-3 text-xs tracking-[0.16em] uppercase text-ink transition-colors hover:border-umber hover:text-umber whitespace-nowrap shrink-0"
                 aria-label={t.nav.close}
               >
                 <span className="hidden sm:inline">{t.nav.close}</span>
@@ -95,7 +95,7 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
 
           {/* Menu Body */}
           <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-12 px-6 md:px-12 py-10 lg:py-16 gap-12 items-center overflow-y-auto">
-            <nav className="lg:col-span-7 flex flex-col divide-y divide-[#EDEAE4]/10">
+            <nav className="lg:col-span-7 flex flex-col divide-y divide-ink/10">
               {MENU_ITEMS.filter(item => films.length || item.href !== "/films").map((item, idx) => {
                 const active =
                   item.href === '/'
@@ -120,21 +120,21 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
                       className="group flex items-baseline justify-between py-4 sm:py-5 transition-colors"
                     >
                       <div className="flex items-baseline gap-5 sm:gap-8">
-                        <span className="font-sans text-xs tabular-nums text-[#777570] transition-colors group-hover:text-[#B3AA9A]">
+                        <span className="font-sans text-xs tabular-nums text-muted transition-colors group-hover:text-umber">
                           {String(idx + 1).padStart(2, '0')}
                         </span>
                         <span
                           className={`font-serif text-3xl sm:text-5xl font-light transition-colors ${
                             active
-                              ? 'text-[#B3AA9A]'
-                              : 'text-[#EDEAE4] group-hover:text-[#B3AA9A]'
+                              ? 'text-umber'
+                              : 'text-ink group-hover:text-umber'
                           }`}
                         >
                           {t.nav[item.key]}
                         </span>
                       </div>
                       <ArrowUpRight
-                        className="h-5 w-5 text-[#777570] opacity-50 transition-all duration-200 group-hover:opacity-100 group-hover:text-[#B3AA9A] rtl:-scale-x-100"
+                        className="h-5 w-5 text-muted opacity-50 transition-all duration-200 group-hover:opacity-100 group-hover:text-umber rtl:-scale-x-100"
                         strokeWidth={1.25}
                       />
                     </Link>
@@ -145,7 +145,7 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
 
             {/* Desktop Architectural Preview Frame */}
             <div className="hidden lg:flex lg:col-span-5 flex-col gap-5">
-              <div className="relative aspect-[4/5] w-full max-w-[440px] ms-auto overflow-hidden bg-[#141414]">
+              <div className="relative aspect-[4/5] w-full max-w-[440px] ms-auto overflow-hidden bg-sand">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={hoveredPreview}
@@ -163,11 +163,11 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
                       referrerPolicy="no-referrer"
                       className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/50 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-paper/50 via-transparent to-transparent" />
                   </motion.div>
                 </AnimatePresence>
               </div>
-              <div className="ms-auto max-w-[440px] w-full flex items-center justify-between text-xs text-[#777570]">
+              <div className="ms-auto max-w-[440px] w-full flex items-center justify-between text-xs text-muted">
                 <span>{t.brand.full}</span>
                 <span>{t.brand.principal}</span>
               </div>
@@ -175,9 +175,9 @@ export function EditorialMenu({ open, onClose }: EditorialMenuProps) {
           </div>
 
           {/* Direct Social & Communication Bar inside Menu */}
-          <div className="shrink-0 px-4 sm:px-6 md:px-12 py-4 hairline-t bg-[#0A0A0A]">
+          <div className="shrink-0 px-4 sm:px-6 md:px-12 py-4 hairline-t bg-paper">
             <div className="mx-auto flex max-w-[1440px] flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <span className="text-[11px] tracking-[0.22em] uppercase text-[#777570]">
+              <span className="text-[11px] tracking-[0.22em] uppercase text-muted">
                 {additionalText.EditorialMenu10[locale]}
               </span>
               <SocialLinksRow variant="compact" onNavigate={onClose} />

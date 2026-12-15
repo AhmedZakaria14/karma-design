@@ -1,10 +1,11 @@
 'use client';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 import React, { useEffect, useState } from 'react';
-import { motion, useMotionValue, useSpring, useReducedMotion } from 'motion/react';
+import { motion, useMotionValue, useSpring } from 'motion/react';
 
 export function CustomCursor() {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const [visible, setVisible] = useState(false);
   const [label, setLabel] = useState<string>('');
   const [isInteractive, setIsInteractive] = useState(false);
@@ -72,14 +73,14 @@ export function CustomCursor() {
       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       className={`pointer-events-none fixed top-0 left-0 z-[90] hidden lg:flex items-center justify-center rounded-full border transition-colors ${
         label
-          ? 'border-[#EDEAE4]/80 bg-[#0A0A0A]/80 backdrop-blur-sm'
+          ? 'border-ink/80 bg-paper/80 backdrop-blur-sm'
           : isInteractive
-            ? 'border-[#B3AA9A]/70 bg-transparent'
-            : 'border-[#EDEAE4]/50 bg-transparent'
+            ? 'border-umber/70 bg-transparent'
+            : 'border-ink/50 bg-transparent'
       }`}
     >
       {label && (
-        <span className="text-[10px] font-medium tracking-[0.2em] uppercase text-[#EDEAE4]">
+        <span className="text-[10px] font-medium tracking-[0.2em] uppercase text-ink">
           {label}
         </span>
       )}
