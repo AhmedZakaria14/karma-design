@@ -1,4 +1,5 @@
 "use client";
+import Inbox from "./Inbox";
 import { useEffect, useState } from "react";
 import { createClient } from "@supabase/supabase-js";
 import { defaults, siteContent } from "@/data/defaults";
@@ -462,6 +463,7 @@ export default function Editor() {
                 {sections.map((key) => (
                   <option key={key} value={key}>{labels[key]}</option>
                 ))}
+                <option value="inbox">طلبات التواصل</option>
                 <option value="security">تغيير كلمة المرور</option>
               </select>
               <button
@@ -550,6 +552,7 @@ export default function Editor() {
             )}
             <div className="workspace">
               <aside>
+                <button aria-pressed={section === "inbox"} onClick={() => switchSection("inbox")}>طلبات التواصل</button>
                 {sections.map((key) => (
                   <button
                     key={key}
@@ -564,7 +567,7 @@ export default function Editor() {
                 </button>
               </aside>
               <article key={section}>
-                {section === "security" ? (
+                {section === "inbox" ? <Inbox db={db} /> : section === "security" ? (
                   <form
                     onSubmit={(e) => {
                       e.preventDefault();

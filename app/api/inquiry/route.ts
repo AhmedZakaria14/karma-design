@@ -1,3 +1,4 @@
+import { base, apikey } from '@/lib/studio';
 import { NextRequest, NextResponse } from 'next/server';
 
 interface InquiryPayload {
@@ -37,23 +38,18 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const referenceCode = `KAD-${Date.now().toString(36).toUpperCase().slice(-6)}`;
-
-    return NextResponse.json({
-      ok: true,
-      referenceCode,
-      receivedAt: new Date().toISOString(),
-      summary: {
-        name,
-        phone,
-        projectType,
-        location,
-        area,
-        budget,
-        detailsLength: details.length,
-        referenceProject,
-      },
-    });
+    const referenceCode = "KAD-" + crypto.randomUUID().replaceAll("-", "").slice(0,16).toUpperCase();
+    const saved = await fetch(base + "/rest/v1/inquiries", {
+      method: "POST",
+      headers: { apikey, "Content-Type": "application/json", Prefer: "return=minimal" },
+      body: JSON.stringify({ref:referenceCode,name,phone,project_type:projectType,
+        location,area,budget,details,reference_project:referenceProject}),
+      signal: AbortSignal.timeout(12000)
+    }).catch(() => null);
+    if (saved?.status !== 201) return NextResponse.json({ok:false,error:body.locale === "ar"
+      ? "تعذر تأكيد حفظ الطلب. حاول مرة أخرى أو تواصل عبر واتساب."
+      : "Could not confirm your request. Please try again or contact us on WhatsApp."},{status:503});
+    return NextResponse.json({ok:true,referenceCode});
   } catch {
     return NextResponse.json(
       { ok: false, error: 'Invalid request payload.' },

@@ -184,3 +184,14 @@
   .studioAdmin header { position: static; }
   .studioAdmin :is(input, select, textarea, summary, button) { scroll-margin-block: 12px; }
 }
+
+.studioAdmin .requestTools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-block:14px; }
+.studioAdmin .requestTools select { flex:1 1 140px; }
+.studioAdmin .inbox small { display:block; margin-top:5px; color:#d0ccc2; }
+.studioAdmin .inbox summary span { display:inline-block; margin-inline-start:10px; padding:2px 12px; border-radius:24px; font-size:14px; }
+.studioAdmin .fresh { color:#ffdfaa; background:#473922; }
+.studioAdmin .answered { color:#a9e3d1; background:#203f36; }
+.studioAdmin .inbox dl > div { display:grid; grid-template-columns: minmax(68px,22%) 1fr; gap:10px; padding:10px 0; border-bottom:1px solid var(--edge); }
+.studioAdmin .inbox dt { color:var(--accent); }
+.studioAdmin .inbox dd { white-space:pre-wrap; margin:0; }
+.studioAdmin .inbox [role=alert] { color:#ffb6ad; }
