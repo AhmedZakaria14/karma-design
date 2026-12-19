@@ -174,18 +174,18 @@ export function ContactPageClient() {
   };
 
   return (
-    <div className="bg-paper pt-32 pb-28 lg:pt-40 lg:pb-36">
+    <div className="bg-[#0A0A0A] pt-32 pb-28 lg:pt-40 lg:pb-36">
       <div className="mx-auto max-w-[1440px] px-6 md:px-12">
         {/* Header */}
         <Reveal className="pb-12 hairline-b">
-          <p className="text-xs tracking-[0.26em] uppercase text-umber">
+          <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
             {t.brand.full}
           </p>
           <div className="mt-4 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <h1 className="font-serif text-4xl sm:text-6xl font-light text-ink text-balance">
+            <h1 className="font-serif text-4xl sm:text-6xl font-light text-[#EDEAE4] text-balance">
               {t.contactPage.title}
             </h1>
-            <p className="max-w-lg text-sm sm:text-base leading-relaxed text-umber">
+            <p className="max-w-lg text-sm sm:text-base leading-relaxed text-[#B3AA9A]">
               {t.contactPage.lead}
             </p>
           </div>
@@ -194,43 +194,43 @@ export function ContactPageClient() {
         <div className="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
           {/* Project Brief Form + Architectural Scope Selector */}
           <div className="lg:col-span-7">
-            <p className="text-xs tracking-[0.24em] uppercase text-umber">
+            <p className="text-xs tracking-[0.24em] uppercase text-[#B3AA9A]">
               01 · {t.contactPage.formTitle}
             </p>
 
             {referencedProject && (
-              <div className="mt-5 py-3 hairline-y text-xs text-umber">
-                <span className="text-muted">{t.contactPage.referencingProject} </span>
-                <span className="text-ink">{pick(referencedProject.title)}</span>
+              <div className="mt-5 py-3 hairline-y text-xs text-[#B3AA9A]">
+                <span className="text-[#777570]">{t.contactPage.referencingProject} </span>
+                <span className="text-[#EDEAE4]">{pick(referencedProject.title)}</span>
               </div>
             )}
 
             {submittedRef ? (
-              <div className="mt-10 py-14 px-8 bg-linen hairline-border">
-                <div className="flex h-11 w-11 items-center justify-center border border-umber text-ink">
+              <div className="mt-10 py-14 px-8 bg-[#181818] hairline-border">
+                <div className="flex h-11 w-11 items-center justify-center border border-[#B3AA9A] text-[#EDEAE4]">
                   <Check className="h-5 w-5" strokeWidth={1.5} />
                 </div>
-                <h2 className="mt-6 font-serif text-3xl font-light text-ink">
+                <h2 className="mt-6 font-serif text-3xl font-light text-[#EDEAE4]">
                   {t.contactPage.successTitle}
                 </h2>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-umber">
+                <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#B3AA9A]">
                   {t.contactPage.successMessage}
                 </p>
-                <p className="mt-4 text-xs tabular-nums tracking-[0.2em] uppercase text-muted">
+                <p className="mt-4 text-xs tabular-nums tracking-[0.2em] uppercase text-[#777570]">
                   REF · {submittedRef}
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="inline-flex min-h-[44px] items-center border border-ink/30 px-6 py-2.5 text-xs tracking-[0.2em] uppercase text-ink transition-colors hover:border-umber hover:text-umber"
+                    className="inline-flex min-h-[44px] items-center border border-[#EDEAE4]/30 px-6 py-2.5 text-xs tracking-[0.2em] uppercase text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
                   >
                     {t.contactPage.sendAnother}
                   </button>
                   <button
                     type="button"
                     onClick={handleCopyBrief}
-                    className="inline-flex min-h-[44px] items-center gap-2 border border-ink/20 px-5 py-2.5 text-xs tracking-[0.18em] uppercase text-umber transition-colors hover:border-umber hover:text-ink"
+                    className="inline-flex min-h-[44px] items-center gap-2 border border-[#EDEAE4]/20 px-5 py-2.5 text-xs tracking-[0.18em] uppercase text-[#B3AA9A] transition-colors hover:border-[#B3AA9A] hover:text-[#EDEAE4]"
                   >
                     {copiedBrief ? (
                       <Check className="h-3.5 w-3.5" strokeWidth={1.5} />
@@ -250,7 +250,7 @@ export function ContactPageClient() {
                 {/* Interactive Architectural Scope Selector */}
                 <div className="pb-8 hairline-b space-y-6">
                   <div>
-                    <p className="text-xs tracking-[0.18em] uppercase text-umber">
+                    <p className="text-xs tracking-[0.18em] uppercase text-[#B3AA9A]">
                       {additionalText.ContactPageClient28[locale]}
                     </p>
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -265,8 +265,8 @@ export function ContactPageClient() {
                             }
                             className={`min-h-[44px] px-4 py-2.5 text-start text-xs transition-colors border ${
                               active
-                                ? 'border-ink bg-ink text-paper font-medium'
-                                : 'border-ink/15 bg-linen text-umber hover:border-umber hover:text-ink'
+                                ? 'border-[#EDEAE4] bg-[#EDEAE4] text-[#0A0A0A] font-medium'
+                                : 'border-[#EDEAE4]/15 bg-[#121212] text-[#B3AA9A] hover:border-[#B3AA9A] hover:text-[#EDEAE4]'
                             }`}
                           >
                             {locale === 'ar' ? option.ar : option.en}
@@ -277,7 +277,7 @@ export function ContactPageClient() {
                   </div>
 
                   <div>
-                    <p className="text-xs tracking-[0.18em] uppercase text-umber">
+                    <p className="text-xs tracking-[0.18em] uppercase text-[#B3AA9A]">
                       {additionalText.ContactPageClient29[locale]}
                     </p>
                     <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -292,13 +292,13 @@ export function ContactPageClient() {
                             }
                             className={`flex min-h-[46px] items-center gap-3 px-3.5 py-2.5 text-start text-xs transition-colors border ${
                               active
-                                ? 'border-ink bg-linen text-ink'
-                                : 'border-ink/15 bg-linen text-umber hover:border-umber'
+                                ? 'border-[#EDEAE4] bg-[#1D1C1A] text-[#EDEAE4]'
+                                : 'border-[#EDEAE4]/15 bg-[#121212] text-[#B3AA9A] hover:border-[#B3AA9A]'
                             }`}
                           >
                             <span
                               aria-hidden="true"
-                              className="h-4 w-4 shrink-0 border border-ink/25"
+                              className="h-4 w-4 shrink-0 border border-[#EDEAE4]/25"
                               style={{ backgroundColor: mood.swatch }}
                             />
                             <span className="leading-snug">
@@ -315,7 +315,7 @@ export function ContactPageClient() {
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block text-xs tracking-[0.18em] uppercase text-umber"
+                      className="block text-xs tracking-[0.18em] uppercase text-[#B3AA9A]"
                     >
                       {t.contactPage.name} *
                     </label>
@@ -326,14 +326,14 @@ export function ContactPageClient() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder={t.contactPage.namePlaceholder}
-                      className="mt-3 w-full border-b border-ink/20 bg-transparent py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-umber focus:outline-none"
+                      className="mt-3 w-full border-b border-[#EDEAE4]/20 bg-transparent py-3 text-sm text-[#EDEAE4] placeholder:text-[#777570] transition-colors focus:border-[#B3AA9A] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-phone"
-                      className="block text-xs tracking-[0.18em] uppercase text-umber"
+                      className="block text-xs tracking-[0.18em] uppercase text-[#B3AA9A]"
                     >
                       {t.contactPage.phone} *
                     </label>
@@ -344,7 +344,7 @@ export function ContactPageClient() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder={t.contactPage.phonePlaceholder}
-                      className="mt-3 w-full border-b border-ink/20 bg-transparent py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-umber focus:outline-none"
+                      className="mt-3 w-full border-b border-[#EDEAE4]/20 bg-transparent py-3 text-sm text-[#EDEAE4] placeholder:text-[#777570] transition-colors focus:border-[#B3AA9A] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -353,7 +353,7 @@ export function ContactPageClient() {
                   <div>
                     <label
                       htmlFor="contact-type"
-                      className="block text-xs tracking-[0.18em] uppercase text-umber"
+                      className="block text-xs tracking-[0.18em] uppercase text-[#B3AA9A]"
                     >
                       {t.contactPage.projectType} *
                     </label>
@@ -362,13 +362,13 @@ export function ContactPageClient() {
                       required
                       value={projectType}
                       onChange={(e) => setProjectType(e.target.value)}
-                      className="mt-3 w-full border-b border-ink/20 bg-paper py-3 text-sm text-ink transition-colors focus:border-umber focus:outline-none"
+                      className="mt-3 w-full border-b border-[#EDEAE4]/20 bg-[#0A0A0A] py-3 text-sm text-[#EDEAE4] transition-colors focus:border-[#B3AA9A] focus:outline-none"
                     >
-                      <option value="" className="bg-paper text-muted">
+                      <option value="" className="bg-[#0A0A0A] text-[#777570]">
                         {t.contactPage.selectProjectType}
                       </option>
                       {t.contactPage.projectTypes.map((option) => (
-                        <option key={option} value={option} className="bg-paper text-ink">
+                        <option key={option} value={option} className="bg-[#0A0A0A] text-[#EDEAE4]">
                           {option}
                         </option>
                       ))}
@@ -378,7 +378,7 @@ export function ContactPageClient() {
                   <div>
                     <label
                       htmlFor="contact-location"
-                      className="block text-xs tracking-[0.18em] uppercase text-umber"
+                      className="block text-xs tracking-[0.18em] uppercase text-[#B3AA9A]"
                     >
                       {t.contactPage.location}
                     </label>
@@ -388,7 +388,7 @@ export function ContactPageClient() {
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
                       placeholder={t.contactPage.locationPlaceholder}
-                      className="mt-3 w-full border-b border-ink/20 bg-transparent py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-umber focus:outline-none"
+                      className="mt-3 w-full border-b border-[#EDEAE4]/20 bg-transparent py-3 text-sm text-[#EDEAE4] placeholder:text-[#777570] transition-colors focus:border-[#B3AA9A] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -397,7 +397,7 @@ export function ContactPageClient() {
                   <div>
                     <label
                       htmlFor="contact-area"
-                      className="block text-xs tracking-[0.18em] uppercase text-umber"
+                      className="block text-xs tracking-[0.18em] uppercase text-[#B3AA9A]"
                     >
                       {t.contactPage.area}
                     </label>
@@ -407,14 +407,14 @@ export function ContactPageClient() {
                       value={area}
                       onChange={(e) => setArea(e.target.value)}
                       placeholder={t.contactPage.areaPlaceholder}
-                      className="mt-3 w-full border-b border-ink/20 bg-transparent py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-umber focus:outline-none"
+                      className="mt-3 w-full border-b border-[#EDEAE4]/20 bg-transparent py-3 text-sm text-[#EDEAE4] placeholder:text-[#777570] transition-colors focus:border-[#B3AA9A] focus:outline-none"
                     />
                   </div>
 
                   <div>
                     <label
                       htmlFor="contact-budget"
-                      className="block text-xs tracking-[0.18em] uppercase text-umber"
+                      className="block text-xs tracking-[0.18em] uppercase text-[#B3AA9A]"
                     >
                       {t.contactPage.budget}
                     </label>
@@ -424,7 +424,7 @@ export function ContactPageClient() {
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
                       placeholder={t.contactPage.budgetPlaceholder}
-                      className="mt-3 w-full border-b border-ink/20 bg-transparent py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-umber focus:outline-none"
+                      className="mt-3 w-full border-b border-[#EDEAE4]/20 bg-transparent py-3 text-sm text-[#EDEAE4] placeholder:text-[#777570] transition-colors focus:border-[#B3AA9A] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -432,7 +432,7 @@ export function ContactPageClient() {
                 <div>
                   <label
                     htmlFor="contact-details"
-                    className="block text-xs tracking-[0.18em] uppercase text-umber"
+                    className="block text-xs tracking-[0.18em] uppercase text-[#B3AA9A]"
                   >
                     {t.contactPage.details}
                   </label>
@@ -442,12 +442,12 @@ export function ContactPageClient() {
                     value={details}
                     onChange={(e) => setDetails(e.target.value)}
                     placeholder={t.contactPage.detailsPlaceholder}
-                    className="mt-3 w-full border-b border-ink/20 bg-transparent py-3 text-sm leading-relaxed text-ink placeholder:text-muted transition-colors focus:border-umber focus:outline-none resize-y"
+                    className="mt-3 w-full border-b border-[#EDEAE4]/20 bg-transparent py-3 text-sm leading-relaxed text-[#EDEAE4] placeholder:text-[#777570] transition-colors focus:border-[#B3AA9A] focus:outline-none resize-y"
                   />
                 </div>
 
                 {errorMsg && (
-                  <p role="alert" className="text-xs text-clay">
+                  <p role="alert" className="text-xs text-[#E5A99B]">
                     {errorMsg}
                   </p>
                 )}
@@ -456,7 +456,7 @@ export function ContactPageClient() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex min-h-[50px] items-center justify-center gap-3 bg-ink px-8 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-paper transition-colors hover:bg-umber disabled:opacity-60 whitespace-nowrap"
+                    className="inline-flex min-h-[50px] items-center justify-center gap-3 bg-[#EDEAE4] px-8 py-3.5 text-xs font-medium tracking-[0.22em] uppercase text-[#0A0A0A] transition-colors hover:bg-[#B3AA9A] disabled:opacity-60 whitespace-nowrap"
                   >
                     <span>
                       {submitting ? t.contactPage.submitting : t.contactPage.submit}
@@ -469,9 +469,9 @@ export function ContactPageClient() {
                       href={whatsAppDirectHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[50px] items-center justify-center gap-2.5 border border-ink/25 px-6 py-3.5 text-xs tracking-[0.18em] uppercase text-ink transition-colors hover:border-umber hover:text-umber whitespace-nowrap"
+                      className="inline-flex min-h-[50px] items-center justify-center gap-2.5 border border-[#EDEAE4]/25 px-6 py-3.5 text-xs tracking-[0.18em] uppercase text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A] whitespace-nowrap"
                     >
-                      <MessageCircle className="h-4 w-4 text-umber" strokeWidth={1.5} />
+                      <MessageCircle className="h-4 w-4 text-[#B3AA9A]" strokeWidth={1.5} />
                       <span>
                         {additionalText.ContactPageClient30[locale]}
                       </span>
@@ -480,7 +480,7 @@ export function ContactPageClient() {
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="inline-flex min-h-[50px] items-center justify-center gap-2.5 border border-ink/20 px-6 py-3.5 text-xs tracking-[0.18em] uppercase text-umber transition-colors hover:border-umber hover:text-ink whitespace-nowrap"
+                      className="inline-flex min-h-[50px] items-center justify-center gap-2.5 border border-[#EDEAE4]/20 px-6 py-3.5 text-xs tracking-[0.18em] uppercase text-[#B3AA9A] transition-colors hover:border-[#B3AA9A] hover:text-[#EDEAE4] whitespace-nowrap"
                     >
                       {copiedBrief ? (
                         <Check className="h-4 w-4" strokeWidth={1.5} />
@@ -502,11 +502,11 @@ export function ContactPageClient() {
           {/* Editable Direct Studio & Social Media Channels */}
           <div id="direct-channels" className="lg:col-span-5 scroll-mt-28">
             <Reveal delay={0.1}>
-              <p className="text-xs tracking-[0.24em] uppercase text-umber">
+              <p className="text-xs tracking-[0.24em] uppercase text-[#B3AA9A]">
                 02 · {t.contactPage.directChannels}
               </p>
 
-              <div className="mt-8 divide-y divide-ink/12 border-y border-ink/12">
+              <div className="mt-8 divide-y divide-[#EDEAE4]/12 border-y border-[#EDEAE4]/12">
                 {STUDIO_CONTACT.channels.map((channel) => {
                   const Icon = getChannelIcon(channel.id);
                   if (!channel.href) return null;
@@ -516,18 +516,18 @@ export function ContactPageClient() {
                     <div
                       key={channel.id}
                       className={`py-5 px-3 -mx-3 flex items-center justify-between gap-4 transition-colors ${
-                        isHighlighted ? 'bg-linen' : ''
+                        isHighlighted ? 'bg-[#181818]' : ''
                       }`}
                     >
                       <div className="flex items-start gap-4 min-w-0">
-                        <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center border border-ink/15 bg-linen text-umber">
+                        <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center border border-[#EDEAE4]/15 bg-[#121212] text-[#B3AA9A]">
                           <Icon className="h-4 w-4" strokeWidth={1.5} />
                         </span>
                         <div className="min-w-0">
-                          <p className="font-serif text-2xl font-light text-ink">
+                          <p className="font-serif text-2xl font-light text-[#EDEAE4]">
                             {pick(channel.label)}
                           </p>
-                          <p className="mt-1 text-xs text-muted break-words">
+                          <p className="mt-1 text-xs text-[#777570] break-words">
                             {channel.value || pick(channel.shortAction)}
                           </p>
                         </div>
@@ -541,7 +541,7 @@ export function ContactPageClient() {
                             : '_blank'
                         }
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-[40px] items-center gap-1.5 text-xs tracking-[0.18em] uppercase text-ink transition-colors hover:text-umber whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[40px] items-center gap-1.5 text-xs tracking-[0.18em] uppercase text-[#EDEAE4] transition-colors hover:text-[#B3AA9A] whitespace-nowrap shrink-0"
                       >
                         <span>{t.contactPage.openChannel}</span>
                         <ArrowUpRight className="h-3.5 w-3.5 rtl:-scale-x-100" strokeWidth={1.5} />

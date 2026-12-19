@@ -1,13 +1,12 @@
 'use client';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 import React from 'react';
 import { usePathname } from 'next/navigation';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 
 export function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const prefersReduced = usePrefersReducedMotion();
+  const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
     return <>{children}</>;

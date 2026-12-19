@@ -61,14 +61,14 @@ export function Lightbox({ images, activeIndex, onClose, onNavigate }: LightboxP
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
-          className="fixed inset-0 z-[95] flex flex-col bg-[#372722]/96 backdrop-blur-md text-[#fff9f2]"
+          className="fixed inset-0 z-[95] flex flex-col bg-[#0A0A0A]/96 backdrop-blur-md text-[#EDEAE4]"
           role="dialog"
           aria-modal="true"
           aria-label={current.alt}
         >
           {/* Top Bar */}
           <div className="flex h-16 shrink-0 items-center justify-between gap-3 px-4 sm:px-6 md:px-10 hairline-b">
-            <span className="text-xs tabular-nums tracking-[0.2em] text-[#f5dfc9] shrink-0">
+            <span className="text-xs tabular-nums tracking-[0.2em] text-[#B3AA9A] shrink-0">
               {String(activeIndex + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
             </span>
 
@@ -76,7 +76,7 @@ export function Lightbox({ images, activeIndex, onClose, onNavigate }: LightboxP
               <button
                 type="button"
                 onClick={toggleZoom}
-                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 border border-[#fff9f2]/20 px-3 text-xs tracking-[0.16em] uppercase text-[#fff9f2]/85 transition-colors hover:border-[#f5dfc9] hover:text-[#f5dfc9]"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 border border-[#EDEAE4]/20 px-3 text-xs tracking-[0.16em] uppercase text-[#EDEAE4]/85 transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
                 aria-label={zoomed ? t.lightbox.zoomOut : t.lightbox.zoomIn}
               >
                 {zoomed ? (
@@ -92,7 +92,7 @@ export function Lightbox({ images, activeIndex, onClose, onNavigate }: LightboxP
               <button
                 type="button"
                 onClick={onClose}
-                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 border border-[#fff9f2]/30 bg-[#493832] px-3 text-xs tracking-[0.16em] uppercase text-[#fff9f2] transition-colors hover:border-[#f5dfc9] hover:text-[#f5dfc9]"
+                className="inline-flex h-11 min-w-[44px] items-center justify-center gap-2 border border-[#EDEAE4]/30 bg-[#181818] px-3 text-xs tracking-[0.16em] uppercase text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
                 aria-label={t.lightbox.close}
               >
                 <span className="hidden sm:inline">{t.lightbox.close}</span>
@@ -107,7 +107,7 @@ export function Lightbox({ images, activeIndex, onClose, onNavigate }: LightboxP
               <button
                 type="button"
                 onClick={() => onNavigate((activeIndex - 1 + images.length) % images.length)}
-                className="absolute left-3 sm:left-6 z-10 flex h-12 w-12 items-center justify-center border border-[#fff9f2]/15 bg-[#372722]/75 text-[#fff9f2] transition-colors hover:border-[#f5dfc9] hover:text-[#f5dfc9]"
+                className="absolute left-3 sm:left-6 z-10 flex h-12 w-12 items-center justify-center border border-[#EDEAE4]/15 bg-[#0A0A0A]/75 text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
                 aria-label={t.lightbox.previous}
               >
                 <ChevronLeft className="h-5 w-5" strokeWidth={1.5} />
@@ -136,7 +136,7 @@ export function Lightbox({ images, activeIndex, onClose, onNavigate }: LightboxP
               <button
                 type="button"
                 onClick={() => onNavigate((activeIndex + 1) % images.length)}
-                className="absolute right-3 sm:right-6 z-10 flex h-12 w-12 items-center justify-center border border-[#fff9f2]/15 bg-[#372722]/75 text-[#fff9f2] transition-colors hover:border-[#f5dfc9] hover:text-[#f5dfc9]"
+                className="absolute right-3 sm:right-6 z-10 flex h-12 w-12 items-center justify-center border border-[#EDEAE4]/15 bg-[#0A0A0A]/75 text-[#EDEAE4] transition-colors hover:border-[#B3AA9A] hover:text-[#B3AA9A]"
                 aria-label={t.lightbox.next}
               >
                 <ChevronRight className="h-5 w-5" strokeWidth={1.5} />
@@ -146,7 +146,7 @@ export function Lightbox({ images, activeIndex, onClose, onNavigate }: LightboxP
 
           {/* Caption Bar */}
           <div className="px-6 md:px-10 py-4 hairline-t text-center">
-            <p className="text-xs sm:text-sm text-[#f5dfc9]">
+            <p className="text-xs sm:text-sm text-[#B3AA9A]">
               {current.caption || current.alt}
             </p>
           </div>

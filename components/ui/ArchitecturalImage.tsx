@@ -35,15 +35,15 @@ export function ArchitecturalImage({
   if (hasError) {
     return (
       <div
-        className={`relative flex items-center justify-center bg-linen text-muted ${
+        className={`relative flex items-center justify-center bg-[#181818] text-[#777570] ${
           fill ? 'h-full w-full' : ''
         } ${containerClassName}`}
       >
         <div className="px-6 text-center">
-          <p className="font-serif text-sm tracking-widest uppercase text-umber">
+          <p className="font-serif text-sm tracking-widest uppercase text-[#B3AA9A]">
             Karma Ahmed Design
           </p>
-          <p className="mt-2 text-xs text-muted">{alt}</p>
+          <p className="mt-2 text-xs text-[#777570]">{alt}</p>
         </div>
       </div>
     );
@@ -51,7 +51,7 @@ export function ArchitecturalImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-sand ${fill ? 'h-full w-full' : ''} ${containerClassName}`}
+      className={`relative overflow-hidden bg-[#141414] ${fill ? 'h-full w-full' : ''} ${containerClassName}`}
       data-cursor={cursorLabel}
     >
       <Image
