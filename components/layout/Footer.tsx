@@ -11,7 +11,7 @@ import { projects } from '@/data/projects';
 import { SocialLinksRow } from '@/components/ui/SocialLinksRow';
 
 export function Footer() {
-  const { projects, services, films, BRAND_ASSETS, additionalText } = useStudio();
+  const { STUDIO_CONTACT, projects, services, films, BRAND_ASSETS, additionalText } = useStudio();
   const { t, pick, locale, toggleLocale } = useLanguage();
 
   const scrollToTop = () => {
@@ -52,6 +52,7 @@ export function Footer() {
               <p className="mb-3 text-[11px] tracking-[0.22em] uppercase text-[#777570]">
                 {additionalText.Footer9[locale]}
               </p>
+              <div className="grid gap-2 mb-5">{STUDIO_CONTACT.channels.filter(c=>c.href && (c.id==="phone"||c.id==="email")).map(c=><a className="hover:text-[var(--gold)]" href={c.href} key={c.id}><bdi dir="ltr">{c.value}</bdi></a>)}</div>
               <SocialLinksRow variant="compact" />
             </div>
           </div>

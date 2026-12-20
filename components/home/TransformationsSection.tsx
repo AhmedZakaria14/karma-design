@@ -24,7 +24,7 @@ export function TransformationsSection() {
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-10 hairline-b">
           <div>
             <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
-              06 · {t.sections.transformations}
+              {t.nav.projects}
             </p>
             <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-[#EDEAE4]">
               {t.sections.transformations}

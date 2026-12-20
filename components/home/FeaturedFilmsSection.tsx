@@ -25,7 +25,7 @@ export function FeaturedFilmsSection() {
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 hairline-b">
           <div>
             <p className="text-xs tracking-[0.26em] uppercase text-[#B3AA9A]">
-              05 · {t.sections.featuredFilms}
+              {t.nav.films}
             </p>
             <h2 className="mt-4 font-serif text-3xl sm:text-5xl font-light text-[#EDEAE4]">
               {t.sections.featuredFilms}
